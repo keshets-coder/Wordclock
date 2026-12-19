@@ -85,9 +85,8 @@ p{margin:0}
 .grid span.on,.corner.on{color:var(--c);opacity:var(--lvl);text-shadow:0 0 .55em var(--c)}
 .corner{position:absolute;width:2.2cqw;height:2.2cqw;border-radius:50%;background:currentColor;color:var(--face-off);transition:color .35s,box-shadow .35s}
 .corner.on{box-shadow:0 0 1.6cqw var(--c)}
-.c112{top:3.6cqw;left:3.6cqw}.c113{top:3.6cqw;right:3.6cqw}.c110{bottom:3.6cqw;right:3.6cqw}.c111{bottom:3.6cqw;left:3.6cqw}
-.corner.num::after{content:attr(data-n);position:absolute;top:50%;left:180%;transform:translateY(-50%);font:700 3.6cqw/1 var(--mono);color:var(--face-lit)}
-.c113.num::after,.c110.num::after{left:auto;right:180%}
+.corner{left:50%}.c110{top:3.6cqw;transform:translateX(calc(-50% - 15cqw))}.c111{top:3.6cqw;transform:translateX(calc(-50% - 5cqw))}.c112{top:3.6cqw;transform:translateX(calc(-50% + 5cqw))}.c113{top:3.6cqw;transform:translateX(calc(-50% + 15cqw))}
+.corner.num::after{content:attr(data-n);position:absolute;left:50%;top:150%;transform:translateX(-50%);font:700 3cqw/1 var(--mono);color:var(--face-lit)}
 .readout{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .clock{font-family:var(--mono);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .facestate{font-size:13px;font-weight:600;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:5px 9px;justify-self:start}
@@ -247,8 +246,8 @@ a{color:var(--accent)}
       <section class="facecard">
         <div class="face" id="face" role="img" aria-label="">
           <div class="grid" id="grid"></div>
-          <span class="corner c112" data-led="112"></span><span class="corner c113" data-led="113"></span>
           <span class="corner c110" data-led="110"></span><span class="corner c111" data-led="111"></span>
+          <span class="corner c112" data-led="112"></span><span class="corner c113" data-led="113"></span>
         </div>
         <div class="readout"><span class="clock" id="clock">--:--</span><span class="muted" id="dateLine"></span></div>
         <p class="facestate" id="faceState" hidden></p>
@@ -839,6 +838,7 @@ const TZ = [
   ["GMT0BST,M3.5.0/1,M10.5.0", "Großbritannien (London)", "United Kingdom (London)"],
   ["WET0WEST,M3.5.0/1,M10.5.0", "Westeuropa (Lissabon)", "Western Europe (Lisbon)"],
   ["EET-2EEST,M3.5.0/3,M10.5.0/4", "Osteuropa (Helsinki, Athen)", "Eastern Europe (Helsinki, Athens)"],
+  ["IST-2IDT,M3.4.4/26,M10.5.0", "Israel (Jerusalem)", "Israel (Jerusalem)"],
   ["EST5EDT,M3.2.0,M11.1.0", "USA Ost (New York)", "US Eastern (New York)"],
   ["CST6CDT,M3.2.0,M11.1.0", "USA Mitte (Chicago)", "US Central (Chicago)"],
   ["PST8PDT,M3.2.0,M11.1.0", "USA West (Los Angeles)", "US Pacific (Los Angeles)"],
